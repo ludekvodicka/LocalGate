@@ -78,7 +78,7 @@ describe("LocalgateConsole", () =>
     `);
 
     // windowsHide gives A a console of its own, so its console host is A's child and B is attached to it.
-    const a = spawn(process.execPath, ["--import", "tsx", join(directory, "a.mjs")], { stdio: "ignore", windowsHide: true });
+    const a = spawn(process.execPath, [join(directory, "a.mjs")], { stdio: "ignore", windowsHide: true });
     try
     {
       let host = "";

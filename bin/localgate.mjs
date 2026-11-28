@@ -1,9 +1,6 @@
 #!/usr/bin/env node
-// Runs the TypeScript sources directly through tsx: no build step, so a working copy is always
-// runnable. A published build would swap this for compiled output.
-import { register } from "tsx/esm/api";
+// Runs the TypeScript sources directly with no build step: Node 24 strips types natively, and
+// Bun executes TypeScript directly when launched through bun.
+import { LocalgateCli } from "../logic/cli/localgateCli.ts";
 
-register();
-
-const { LocalgateCli } = await import("../logic/cli/localgateCli.ts");
 process.exitCode = await LocalgateCli.main(process.argv.slice(2));

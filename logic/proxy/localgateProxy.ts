@@ -30,14 +30,26 @@ export class LocalgateProxy
   // holding an HMR websocket would keep it alive forever and defeat the self-exit.
   private readonly upgraded = new Set<Duplex>();
   private idleTimer: NodeJS.Timeout | null = null;
+  private readonly registry: LocalgateRegistry;
+  private readonly health: LocalgateHealth;
+  private readonly controlApi: LocalgateControlApi;
+  private readonly startPage: LocalgateStartPage;
+  private readonly options: LocalgateProxyOptions;
 
   constructor(
-    private readonly registry: LocalgateRegistry,
-    private readonly health: LocalgateHealth,
-    private readonly controlApi: LocalgateControlApi,
-    private readonly startPage: LocalgateStartPage,
-    private readonly options: LocalgateProxyOptions
-  ) {}
+    registry: LocalgateRegistry,
+    health: LocalgateHealth,
+    controlApi: LocalgateControlApi,
+    startPage: LocalgateStartPage,
+    options: LocalgateProxyOptions
+  )
+  {
+    this.registry = registry;
+    this.health = health;
+    this.controlApi = controlApi;
+    this.startPage = startPage;
+    this.options = options;
+  }
 
   async start(): Promise<void>
   {

@@ -43,12 +43,16 @@ export class LocalgateRunner
   private reportedLostRoute = false;
   private reportedConsoleProbe = false;
   private exitCode = 0;
+  private readonly command: string[];
+  private readonly directory: string;
+  private readonly force: boolean;
 
-  constructor(
-    private readonly command: string[],
-    private readonly directory: string,
-    private readonly force = false
-  ) {}
+  constructor(command: string[], directory: string, force = false)
+  {
+    this.command = command;
+    this.directory = directory;
+    this.force = force;
+  }
 
   // Only leading flags belong to localgate: from the first other word on, everything is the child's
   // command line, where a `--force` of its own must survive untouched.

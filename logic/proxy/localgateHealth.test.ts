@@ -26,7 +26,7 @@ describe("LocalgateHealth", () =>
     const health = new LocalgateHealth(
       registry,
       options.autoRestart === true,
-      async (target: LocalgateRoute) => { restarted.push(target.id); },
+      (target: LocalgateRoute) => { restarted.push(target.id); return Promise.resolve(); },
       () => clock
     );
 

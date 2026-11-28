@@ -72,13 +72,13 @@ describe("LocalgateProxy", () =>
 
     const registry = new LocalgateRegistry();
     let idleCount = 0;
-    const health = new LocalgateHealth(registry, false, async () => {});
+    const health = new LocalgateHealth(registry, false, () => Promise.resolve());
     // Port 80 for the start page, which prints addresses for a person rather than for this test's
     // ephemeral listener: what it must get right is the name, not the port the harness landed on.
     const stopped: string[] = [];
     const startPage = new LocalgateStartPage(registry, options.machine ?? null, 80, {
       aliasStopCommands: () => options.aliasStops ?? new Map(),
-      stop: async route => { stopped.push(route.names[0]); }
+      stop: route => { stopped.push(route.names[0]); return Promise.resolve(); }
     });
     const proxy = new LocalgateProxy(registry, health, new LocalgateControlApi(registry, () => proxy.checkIdle()), startPage, {
       port: 0,

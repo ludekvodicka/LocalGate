@@ -128,12 +128,23 @@ export class LocalgateStartPage
     footer { margin-top: 1.9rem; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
   `;
 
+  private readonly registry: LocalgateRegistry;
+  private readonly machine: LocalgateMachineSettings | null;
+  private readonly proxyPort: number;
+  private readonly stopper: LocalgateRouteStopper;
+
   constructor(
-    private readonly registry: LocalgateRegistry,
-    private readonly machine: LocalgateMachineSettings | null,
-    private readonly proxyPort: number,
-    private readonly stopper: LocalgateRouteStopper
-  ) {}
+    registry: LocalgateRegistry,
+    machine: LocalgateMachineSettings | null,
+    proxyPort: number,
+    stopper: LocalgateRouteStopper
+  )
+  {
+    this.registry = registry;
+    this.machine = machine;
+    this.proxyPort = proxyPort;
+    this.stopper = stopper;
+  }
 
   // What to print in a terminal so the reader can click it. The page is always on `.localhost`, whatever
   // the machine is called, because that name needs no configuration and no DNS.

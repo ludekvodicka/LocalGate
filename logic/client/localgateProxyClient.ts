@@ -109,14 +109,22 @@ export class LocalgateProxyClient
   private static readonly windowsLauncherConst = "require('node:child_process').spawn(process.execPath, "
     + "process.argv.slice(1), { detached: true, stdio: 'ignore', windowsHide: true }).unref()";
 
+  // Keeps the long-lived proxy daemon on Node 24 even when a short-lived CLI command (such as
+  // `localgate alias`) was launched under Bun.
+  static proxyRuntime(versions: NodeJS.ProcessVersions = process.versions, execPath = process.execPath): string
+  {
+    return "bun" in versions ? "node" : execPath;
+  }
+
   private static spawnDetached(): void
   {
     const entry = join(fileURLToPath(new URL("../../", import.meta.url)), "bin", "localgate.mjs");
+    const runtime = LocalgateProxyClient.proxyRuntime();
 
     const child = process.platform == "win32"
-      ? spawn(process.execPath, ["-e", LocalgateProxyClient.windowsLauncherConst, entry, "__proxy"],
+      ? spawn(runtime, ["-e", LocalgateProxyClient.windowsLauncherConst, entry, "__proxy"],
         { detached: true, stdio: "ignore", windowsHide: true })
-      : spawn(process.execPath, [entry, "__proxy"], { detached: true, stdio: "ignore" });
+      : spawn(runtime, [entry, "__proxy"], { detached: true, stdio: "ignore" });
 
     child.unref();
   }

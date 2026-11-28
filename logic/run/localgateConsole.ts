@@ -14,7 +14,8 @@ export class LocalgateConsole
   private readonly open: (path: string) => void;
   private readonly watched: boolean;
 
-  constructor(platform: NodeJS.Platform = process.platform, open: (path: string) => void = LocalgateConsole.openDevice)
+  constructor(platform: NodeJS.Platform = process.platform,
+    open: (path: string) => void = path => LocalgateConsole.openDevice(path))
   {
     this.platform = platform;
     this.open = open;

@@ -10,9 +10,16 @@ export class LocalgateControlApi
 
   private static readonly maxPortConst = 65_535;
 
+  private readonly registry: LocalgateRegistry;
+  private readonly onChange: () => void;
+
   // onChange lets the proxy re-evaluate whether it still has a reason to run, since the registry itself
   // is a plain table and emits nothing.
-  constructor(private readonly registry: LocalgateRegistry, private readonly onChange: () => void) {}
+  constructor(registry: LocalgateRegistry, onChange: () => void)
+  {
+    this.registry = registry;
+    this.onChange = onChange;
+  }
 
   static handles(requestUrl: string): boolean
   {

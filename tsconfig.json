@@ -11,9 +11,11 @@
     "noFallthroughCasesInSwitch": true,
     "exactOptionalPropertyTypes": true,
     "noEmit": true,
+    "allowJs": true,
+    "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["logic/**/*.ts", "*.ts"]
+  "include": ["logic/**/*.ts", "logic/**/*.mjs", "*.ts"]
 }

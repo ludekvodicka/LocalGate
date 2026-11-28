@@ -376,8 +376,8 @@ pnpm run check       # lint + typecheck + tests
 pnpm test            # vitest
 ```
 
-The CLI runs the TypeScript sources directly through tsx, so a working copy is always runnable with no
-build step.
+The CLI runs the TypeScript sources directly with Node 24's native type stripping (or Bun), so a
+working copy is always runnable with no build step.
 
 ## Status
 

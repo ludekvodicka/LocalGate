@@ -145,64 +145,6 @@
       "rules": {
         "no-unused-expressions": "off"
       }
-    },
-    {
-      "files": [
-        "logic/proxy/localgateControlApi.ts",
-        "logic/proxy/localgateHealth.ts",
-        "logic/proxy/localgateProxy.ts",
-        "logic/proxy/localgateRegistry.ts",
-        "logic/proxy/localgateStartPage.ts",
-        "logic/run/localgateRunner.ts"
-      ],
-      "rules": {
-        "typescript/parameter-properties": "off"
-      }
-    },
-    {
-      "files": [
-        "logic/proxy/localgateHealth.test.ts",
-        "logic/proxy/localgateProxy.test.ts",
-        "logic/proxy/localgateStartPage.test.ts"
-      ],
-      "rules": {
-        "typescript/require-await": "off"
-      }
-    },
-    {
-      "files": [
-        "logic/run/localgateConsole.ts"
-      ],
-      "rules": {
-        "typescript/unbound-method": "off"
-      }
-    },
-    {
-      "files": [
-        "logic/run/localgateNodeBootstrap.mjs"
-      ],
-      "rules": {
-        "typescript/no-unsafe-assignment": "off",
-        "typescript/no-unsafe-call": "off",
-        "typescript/no-unsafe-member-access": "off",
-        "typescript/no-unsafe-return": "off"
-      }
-    },
-    {
-      "files": [
-        "logic/run/localgateProcessTree.test.ts"
-      ],
-      "rules": {
-        "no-unsafe-finally": "off"
-      }
-    },
-    {
-      "files": [
-        "logic/run/localgateProcessTree.ts"
-      ],
-      "rules": {
-        "typescript/no-base-to-string": "off"
-      }
     }
   ]
 }

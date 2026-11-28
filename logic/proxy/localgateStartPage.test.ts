@@ -35,7 +35,7 @@ describe("LocalgateStartPage", () =>
 
   const stopper: LocalgateRouteStopper = {
     aliasStopCommands: () => aliasStops,
-    stop: async route => { stopped.push(route.names[0]); }
+    stop: route => { stopped.push(route.names[0]); return Promise.resolve(); }
   };
 
   beforeEach(() => { stopped.length = 0; aliasStops.clear(); });

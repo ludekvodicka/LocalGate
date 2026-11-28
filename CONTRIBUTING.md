@@ -32,8 +32,8 @@ pnpm install
 pnpm run check       # lint + typecheck + tests — the same gate CI runs
 ```
 
-There is no build step: `bin/localgate.mjs` runs the TypeScript sources through tsx, so a working copy
-is always runnable.
+There is no build step: `bin/localgate.mjs` runs the TypeScript sources directly on Node 24 (native
+type stripping) or Bun, so a working copy is always runnable.
 
 ```bash
 node bin/localgate.mjs list          # run it without installing

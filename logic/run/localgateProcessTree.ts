@@ -228,9 +228,19 @@ export class LocalgateProcessTree
     }
   }
 
+  private static formatScalar(value: unknown): string
+  {
+    if (value === null) return "null";
+    if (value === undefined) return "undefined";
+    if (typeof value == "string" || typeof value == "number" || typeof value == "boolean" || typeof value == "bigint")
+      return String(value);
+    try { return JSON.stringify(value) ?? ""; }
+    catch { return Object.prototype.toString.call(value); }
+  }
+
   private static describeFailure(error: unknown): string
   {
-    if (typeof error != "object" || error === null) return String(error);
+    if (typeof error != "object" || error === null) return LocalgateProcessTree.formatScalar(error);
 
     const detail: { stdout?: unknown; stderr?: unknown; message?: unknown;
       code?: unknown; signal?: unknown; killed?: unknown } = error;
@@ -238,12 +248,12 @@ export class LocalgateProcessTree
     const stderr = typeof detail.stderr == "string" ? detail.stderr.trim() : "";
     const message = typeof detail.message == "string" ? detail.message.trim() : "";
     const parts: string[] = [];
-    if (detail.code !== undefined) parts.push(`code=${String(detail.code)}`);
-    if (detail.signal !== undefined) parts.push(`signal=${String(detail.signal)}`);
-    if (detail.killed !== undefined) parts.push(`killed=${String(detail.killed)}`);
+    if (detail.code !== undefined) parts.push(`code=${LocalgateProcessTree.formatScalar(detail.code)}`);
+    if (detail.signal !== undefined) parts.push(`signal=${LocalgateProcessTree.formatScalar(detail.signal)}`);
+    if (detail.killed !== undefined) parts.push(`killed=${LocalgateProcessTree.formatScalar(detail.killed)}`);
     if (stdout) parts.push(`stdout=${stdout}`);
     if (stderr) parts.push(`stderr=${stderr}`);
-    if (!stdout && !stderr) parts.push(message || String(error));
+    if (!stdout && !stderr) parts.push(message || (error instanceof Error ? error.name : LocalgateProcessTree.formatScalar(error)));
     return parts.join("; ").replace(/\s+/g, " ");
   }
 }

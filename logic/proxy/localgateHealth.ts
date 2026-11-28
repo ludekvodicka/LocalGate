@@ -19,13 +19,23 @@ export class LocalgateHealth
   private readonly failures = new Map<string, number>();
   private readonly lastAutomaticRestart = new Map<string, number>();
   private readonly automaticAttempts = new Map<string, number>();
+  private readonly registry: LocalgateRegistry;
+  private readonly autoRestart: boolean;
+  private readonly requestRestart: LocalgateRestartRequest;
+  private readonly now: () => number;
 
   constructor(
-    private readonly registry: LocalgateRegistry,
-    private readonly autoRestart: boolean,
-    private readonly requestRestart: LocalgateRestartRequest,
-    private readonly now: () => number = () => Date.now()
-  ) {}
+    registry: LocalgateRegistry,
+    autoRestart: boolean,
+    requestRestart: LocalgateRestartRequest,
+    now: () => number = () => Date.now()
+  )
+  {
+    this.registry = registry;
+    this.autoRestart = autoRestart;
+    this.requestRestart = requestRestart;
+    this.now = now;
+  }
 
   static requestTimeoutMs(): number
   {

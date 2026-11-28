@@ -48,10 +48,13 @@ export type LocalgateRouteRegistration =
 // caller can tell a collision apart from a malformed registration.
 export class LocalgateRouteConflictError extends Error
 {
-  constructor(readonly existing: LocalgateRoute)
+  readonly existing: LocalgateRoute;
+
+  constructor(existing: LocalgateRoute)
   {
     super(`${existing.names[0]} is already registered by runner ${existing.runnerPid ?? "?"}`);
     this.name = "LocalgateRouteConflictError";
+    this.existing = existing;
   }
 }
 
