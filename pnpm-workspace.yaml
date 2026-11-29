@@ -1,5 +1,5 @@
-# esbuild is used by vitest/vite and dev tooling, so its install script has to run: without it there
-# is no platform binary. pnpm refuses to decide this for us and fails the install until the package
-# is listed here.
+# esbuild (vitest/vite) and bun (typecheck) link a platform binary during postinstall. pnpm refuses
+# to decide this for us and fails the install until each package is listed here.
 allowBuilds:
+  bun: true
   esbuild: true
