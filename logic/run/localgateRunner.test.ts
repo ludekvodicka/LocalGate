@@ -51,7 +51,7 @@ describe("LocalgateRunner", () =>
     it("sees the editor's auto-attach bootloader, which is why the automatic restart holds off", () =>
     {
       expect(LocalgateRunner.debuggerAttached({
-        NODE_OPTIONS: '--require "c:\\Users\\x\\.vscode\\extensions\\ms-vscode.js-debug\\src\\bootloader.js"'
+        NODE_OPTIONS: "--require \"c:\\Users\\x\\.vscode\\extensions\\ms-vscode.js-debug\\src\\bootloader.js\""
       })).toBe(true);
     });
 
@@ -133,7 +133,7 @@ describe("LocalgateRunner", () =>
       expect(LocalgateRunner.shellCommand(["npm", "run", "dev", "--", "-p", "54624"]))
         .toBe("npm run dev -- -p 54624");
       expect(LocalgateRunner.shellCommand(["node", "my script.js"]))
-        .toBe('node "my script.js"');
+        .toBe("node \"my script.js\"");
     });
   });
 
@@ -191,7 +191,7 @@ describe("LocalgateRunner", () =>
     {
       const failure = LocalgateRunner.killFailure(route, 41_188, {
         released: false,
-        errors: ['taskkill /T /F /PID 41188: ERROR: The process "41188" could not be terminated.']
+        errors: ["taskkill /T /F /PID 41188: ERROR: The process \"41188\" could not be terminated."]
       }, "restarted");
 
       expect(failure).toContain("myapp.localhost still answers on 127.0.0.1:61346");

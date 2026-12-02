@@ -24,8 +24,8 @@ describe("LocalgateNodeOptions", () =>
 
   it("makes a nested localhost name resolve to the Localgate loopback listener", () =>
   {
-    const script = 'require("node:dns").lookup("myapp.localhost", { all: true }, '
-      + '(error, addresses) => { if (error) throw error; process.stdout.write(JSON.stringify(addresses)); });';
+    const script = "require(\"node:dns\").lookup(\"myapp.localhost\", { all: true }, "
+      + "(error, addresses) => { if (error) throw error; process.stdout.write(JSON.stringify(addresses)); });";
     const result = spawnSync(process.execPath, ["-e", script], {
       encoding: "utf8",
       env: LocalgateNodeOptions.apply({})

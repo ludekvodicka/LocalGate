@@ -1,6 +1,6 @@
 {
   "name": "localgate",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "Stable names for local dev servers: one port 80 multiplexed by Host, plus an API that can restart a dev server owned by your editor.",
   "type": "module",
   "license": "Apache-2.0",
@@ -41,12 +41,13 @@
     "check": "pnpm run lint && pnpm run typecheck && pnpm test"
   },
   "devDependencies": {
-    "@types/node": "25.5.0",
+    "@stylistic/eslint-plugin": "5.10.0",
+    "@types/node": "26.6.11",
     "bun": "1.4.5",
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2008",
-    "tsx": "4.21.0",
-    "typescript": "5.8.3",
-    "vitest": "5.1.1"
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }

@@ -115,7 +115,7 @@ export class LocalgateRunner
 
   static shellCommand(command: string[]): string
   {
-    return command.map(part => /[\s"]/.test(part) ? `"${part.replace(/"/g, '\\"')}"` : part).join(" ");
+    return command.map(part => /[\s"]/.test(part) ? `"${part.replace(/"/g, "\\\"")}"` : part).join(" ");
   }
 
   static routeRegistrationMatches(route: LocalgateRoute, registered: LocalgateRoute | null, runnerPid: number): boolean

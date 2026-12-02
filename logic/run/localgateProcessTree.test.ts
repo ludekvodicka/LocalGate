@@ -190,7 +190,8 @@ describe("LocalgateProcessTree", () =>
       if (spec.via == "command")
         await promisify(execFile)(spec.file, spec.args, { timeout: 5000, windowsHide: true }).catch(() => {});
       else if (spec.via == "signal")
-        try { process.kill(spec.target, "SIGKILL"); } catch { /* Already terminated. */ }
+        try { process.kill(spec.target, "SIGKILL"); }
+        catch { /* Already terminated. */ }
       else
         throw new Error(`Unknown kill spec: ${JSON.stringify(spec)}`);
     };
@@ -215,7 +216,8 @@ describe("LocalgateProcessTree", () =>
         await forceKillChild(child.pid!);
       if (listener && await LocalgateProcessTree.isPortListening(listener.port)
         && await LocalgateProcessTree.findPortHolder(listener.port) === listener.pid)
-        try { process.kill(listener.pid, "SIGKILL"); } catch { /* Already terminated. */ }
+        try { process.kill(listener.pid, "SIGKILL"); }
+        catch { /* Already terminated. */ }
       await unrelated.close();
       rmSync(directory, { recursive: true, force: true });
     }
